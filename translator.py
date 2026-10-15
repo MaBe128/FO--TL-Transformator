@@ -416,10 +416,7 @@ def translate_exists_y(phi_star: FO2Formula) -> TLFormula:
     # ── Normaler Fall ────────────────────────────────────────────────────
     zeta_tl = [translate(swap_vars(z)) for z in zeta_list]
     xi_tl   = [translate(xi) for xi in xi_list]
-    taus    = compatible_taus(chi_list)
-
-    if not taus:
-        return _FALSE
+    taus    = ORDER_TYPES
 
     outer_disjuncts = []
 
@@ -435,8 +432,7 @@ def translate_exists_y(phi_star: FO2Formula) -> TLFormula:
         else:
             guard = None
 
-        tau_disjuncts  = []
-        guard_consumed = False
+        tau_disjuncts = []
 
         for tau in taus:
             # Rohwert ohne Negation – Negation steckt bereits in beta
@@ -445,18 +441,14 @@ def translate_exists_y(phi_star: FO2Formula) -> TLFormula:
             inner    = simplify(inner)
 
             if not is_false(inner):
-                if is_true(inner) and guard is not None and tau != 'eq':
-                    tau_disjuncts.append(apply_tau(tau, guard))
-                    guard_consumed = True
-                else:
-                    tau_disjuncts.append(apply_tau(tau, inner))
+                tau_disjuncts.append(apply_tau(tau, inner))
 
         if not tau_disjuncts:
             continue
 
         tau_part = simplify(make_or(tau_disjuncts))
 
-        if guard is not None and not guard_consumed:
+        if guard is not None:
             outer_disjuncts.append(simplify(TAnd(guard, tau_part)))
         else:
             outer_disjuncts.append(tau_part)

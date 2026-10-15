@@ -2,31 +2,23 @@ Beispiel Formel:
 EY(EX(x<y & Px p1 & Py p2 & EX( suc(y,x) & Px p2) & EY(y<x & ~suc(y,x) & Py p1 & Px p3)))
 
 n=1:
-~EX( EY( ((Px p0 & Py p0) | (~Px p0 & ~Py p0)) & ~((Px p1 & Py p1) | (~Px p1 & ~Py p1))))
-
 ~EX(EY(~((Pxp0 <-> Pyp0) -> (Pxp1 <-> Pyp1))))
 
 n=2:
-~EX( EY( ((Px p0 & Py p0) | (~Px p0 & ~Py p0)) & ((Px p1 & Py p1) | (~Px p1 & ~Py p1)) & ~((Px p2 & Py p2) | (~Px p2 & ~Py p2))))
-
 ~EX(EY(~(((Pxp0 <-> Pyp0) & (Pxp1 <-> Pyp1)) -> (Pxp2 <-> Pyp2))))
 
 n=3:
-~EX( EY( ((Px p0 & Py p0) | (~Px p0 & ~Py p0)) & ((Px p1 & Py p1) | (~Px p1 & ~Py p1)) & ((Px p2 & Py p2) | (~Px p2 & ~Py p2)) & ~((Px p3 & Py p3) | (~Px p3 & ~Py p3))))
+~EX(EY(~(((Pxp0 <-> Pyp0) & (Pxp1 <-> Pyp1)) & (Pxp2 <-> Pyp2) -> (Pxp3 <-> Pyp3))))
 
 n=5:
-~EX( EY( ((Px p0 & Py p0) | (~Px p0 & ~Py p0)) & ((Px p1 & Py p1) | (~Px p1 & ~Py p1)) & ((Px p2 & Py p2) | (~Px p2 & ~Py p2)) & ((Px p3 & Py p3) | (~Px p3 & ~Py p3)) & ((Px p4 & Py p4) | (~Px p4 & ~Py p4)) & ~((Px p5 & Py p5) | (~Px p5 & ~Py p5))))
-
 ~EX(EY(~(((Pxp0 <-> Pyp0) & (Pxp1 <-> Pyp1) & (Pxp2 <-> Pyp2) & (Pxp3 <-> Pyp3) & (Pxp4 <-> Pyp4)) -> (Pxp5 <-> Pyp5))))
 
 n=6:
-~EX( EY( ((Px p0 & Py p0) | (~Px p0 & ~Py p0)) & ((Px p1 & Py p1) | (~Px p1 & ~Py p1)) & ((Px p2 & Py p2) | (~Px p2 & ~Py p2)) & ((Px p3 & Py p3) | (~Px p3 & ~Py p3)) & ((Px p4 & Py p4) | (~Px p4 & ~Py p4)) & ((Px p5 & Py p5) | (~Px p5 & ~Py p5)) & ~((Px p6 & Py p6) | (~Px p6 & ~Py p6))))
-
 ~EX(EY(~(((Pxp0 <-> Pyp0) & (Pxp1 <-> Pyp1) & (Pxp2 <-> Pyp2) & (Pxp3 <-> Pyp3) & (Pxp4 <-> Pyp4) & (Pxp5 <-> Pyp5)) -> (Pxp6 <-> Pyp6))))
 
 
 n=7
-~EX( EY( ((Px p0 & Py p0) | (~Px p0 & ~Py p0)) & ((Px p1 & Py p1) | (~Px p1 & ~Py p1)) & ((Px p2 & Py p2) | (~Px p2 & ~Py p2)) & ((Px p3 & Py p3) | (~Px p3 & ~Py p3)) & ((Px p4 & Py p4) | (~Px p4 & ~Py p4)) & ((Px p5 & Py p5) | (~Px p5 & ~Py p5)) & ((Px p6 & Py p6) | (~Px p6 & ~Py p6)) & ~((Px p7 & Py p7) | (~Px p7 & ~Py p7))))
+~EX(EY(~(((Pxp0 <-> Pyp0) & (Pxp1 <-> Pyp1) & (Pxp2 <-> Pyp2) & (Pxp3 <-> Pyp3) & (Pxp4 <-> Pyp4) & (Pxp5 <-> Pyp5)) & (Pxp6 <-> Pyp6) -> (Pxp7 <-> Pyp7))))
 
 n=10:
-~EX( EY( ((Px p0 & Py p0) | (~Px p0 & ~Py p0)) & ((Px p1 & Py p1) | (~Px p1 & ~Py p1)) & ((Px p2 & Py p2) | (~Px p2 & ~Py p2)) & ((Px p3 & Py p3) | (~Px p3 & ~Py p3)) & ((Px p4 & Py p4) | (~Px p4 & ~Py p4)) & ((Px p5 & Py p5) | (~Px p5 & ~Py p5)) & ((Px p6 & Py p6) | (~Px p6 & ~Py p6)) & ((Px p7 & Py p7) | (~Px p7 & ~Py p7)) & ((Px p8 & Py p8) | (~Px p8 & ~Py p8)) & ((Px p9 & Py p9) | (~Px p9 & ~Py p9)) & ~((Px p10 & Py p10) | (~Px p10 & ~Py p10))))
+~EX(EY(~(((Pxp0 <-> Pyp0) & (Pxp1 <-> Pyp1) & (Pxp2 <-> Pyp2) & (Pxp3 <-> Pyp3) & (Pxp4 <-> Pyp4) & (Pxp5 <-> Pyp5)) & (Pxp6 <-> Pyp6) & (Pxp7 <-> Pyp7) & (Pxp8 <-> Pyp8) & (Pxp9 <-> Pyp9) -> (Pxp10 <-> Pyp10))))
